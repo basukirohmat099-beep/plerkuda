@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAPPY BIRTHDAY CEBOLL 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+:root{
+ --pink:#ffb6c9;
+ --hot:#ff477e;
+ --red:#ed3158;
+ --cream:#fff8f6;
+ --dark:#4c2332;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--cream);
+ color:var(--dark);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+.bg{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background-image:radial-gradient(#f6a4ba 1px,transparent 1px);
+ background-size:22px 22px;
+ opacity:.22;
+}
+
+/* PIN */
+
+#lock{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ display:grid;
+ place-items:center;
+ padding:20px;
+ background:linear-gradient(145deg,#fff1f4,#ffc9d8);
+ transition:.7s;
+}
+
+#lock.hide{
+ opacity:0;
+ visibility:hidden;
+}
+
+.lock-card{
+ width:100%;
+ max-width:370px;
+ background:#fffaf9;
+ border:3px solid white;
+ border-radius:32px;
+ padding:35px 25px;
+ text-align:center;
+ box-shadow:8px 9px 0 #ef7796;
+ transform:rotate(-1deg);
+}
+
+.lock-card h1{
+ font-size:34px;
+ font-weight:900;
+ color:var(--red);
+ margin:15px 0 8px;
+}
+
+.lock-card p{
+ font-size:13px;
+ color:#a46a7b;
+ line-height:1.7;
+}
+
+.sticker{font-size:50px}
+
+.pin-display{
+ width:100%;
+ margin:22px 0;
+ padding:15px;
+ border:2px dashed #ff9ab3;
+ border-radius:15px;
+ text-align:center;
+ letter-spacing:12px;
+ font-size:24px;
+ background:#fff1f4;
+ color:var(--red);
+}
+
+.keypad{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+
+.key{
+ border:0;
+ background:#ffe1e9;
+ color:#a93258;
+ border-radius:14px;
+ padding:14px;
+ font-size:18px;
+ font-weight:800;
+ box-shadow:0 3px 0 #f5a1b8;
+}
+
+.key:active{transform:translateY(3px);box-shadow:none}
+
+.unlock{
+ width:100%;
+ margin-top:18px;
+ padding:15px;
+ border:0;
+ border-radius:15px;
+ background:var(--hot);
+ color:white;
+ font-weight:900;
+ box-shadow:0 5px 0 #c52b57;
+}
+
+#error{
+ min-height:20px;
+ color:var(--red);
+ font-size:12px;
+ margin-top:12px;
+}
+
+/* MAIN */
+
+#main{display:none}
+
+.topbar{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.brand{
+ font-weight:900;
+ color:var(--red);
+ font-size:16px;
+}
+
+.top-tag{
+ background:#ffe1e9;
+ padding:8px 13px;
+ border-radius:30px;
+ color:#c53660;
+ font-size:10px;
+ font-weight:800;
+}
+
+.hero{
+ padding:45px 20px 55px;
+ text-align:center;
+ position:relative;
+}
+
+.hero-label{
+ display:inline-block;
+ background:white;
+ border:2px solid #ffb2c7;
+ border-radius:30px;
+ padding:9px 15px;
+ font-size:10px;
+ font-weight:900;
+ color:var(--red);
+ transform:rotate(-3deg);
+}
+
+.hero h1{
+ font-size:clamp(42px,11vw,68px);
+ line-height:1.08;
+ font-weight:900;
+ color:var(--red);
+ margin:27px 0 12px;
+ letter-spacing:-3px;
+}
+
+.hero h1 span{
+ color:#ff83a6;
+ display:block;
+}
+
+.hero p{
+ font-size:13px;
+ line-height:1.8;
+ color:#a56d7d;
+}
+
+.hero-art{
+ font-size:65px;
+ margin:20px 0;
+ animation:bounce 2s infinite;
+}
+
+.hero-button{
+ border:0;
+ background:var(--hot);
+ color:white;
+ padding:15px 25px;
+ border-radius:30px;
+ font-weight:900;
+ box-shadow:0 5px 0 #c52b57;
+ margin-top:25px;
+ transition:.2s;
+}
+
+.hero-button:active{
+ transform:translateY(4px);
+ box-shadow:none;
+}
+
+/* SECTIONS */
+
+.section{padding:35px 20px}
+
+.heading{
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.heading small{
+ color:#f17b9a;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.heading h2{
+ color:var(--red);
+ font-size:29px;
+ font-weight:900;
+ margin-top:8px;
+}
+
+.message-card{
+ max-width:540px;
+ margin:auto;
+ background:white;
+ padding:30px 23px;
+ border:2px solid #ffc2d1;
+ border-radius:24px;
+ box-shadow:7px 7px 0 #ffb4c7;
+ position:relative;
+ transform:rotate(-.6deg);
+}
+
+.tape{
+ position:absolute;
+ width:90px;
+ height:23px;
+ background:#ffc7d5bb;
+ top:-11px;
+ left:50%;
+ transform:translateX(-50%) rotate(-4deg);
+}
+
+.message-card h3{
+ font-family:'Pacifico',cursive;
+ font-size:25px;
+ text-align:center;
+ color:var(--hot);
+ margin:14px 0 22px;
+}
+
+.message{
+ text-align:center;
+ line-height:2;
+ font-size:14px;
+ color:#805365;
+ font-weight:600;
+ overflow-wrap:anywhere;
+}
+
+.message strong{color:var(--red)}
+
+.decor{
+ text-align:center;
+ font-size:28px;
+ margin-top:20px;
+}
+
+/* SECRET */
+
+.secret{
+ max-width:540px;
+ margin:auto;
+ background:#ffdae4;
+ border:2px solid white;
+ border-radius:25px;
+ padding:32px 23px;
+ text-align:center;
+ box-shadow:6px 6px 0 #f18ca8;
+}
+
+.secret h2{
+ color:#c52b57;
+ font-size:27px;
+ font-weight:900;
+ margin:12px 0;
+}
+
+.secret p{
+ color:#9d566f;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.secret button{
+ margin-top:20px;
+ background:#fff;
+ border:2px solid #ff9bb6;
+ color:#db3c68;
+ border-radius:30px;
+ padding:13px 20px;
+ font-weight:900;
+}
+
+#letter{
+ display:none;
+ background:#fffaf9;
+ border-radius:17px;
+ padding:20px;
+ margin-top:20px;
+ color:#85546a;
+ font-size:14px;
+ line-height:2;
+ animation:pop .6s;
+}
+
+/* MUSIC */
+
+.music-btn{
+ position:fixed;
+ right:16px;
+ bottom:18px;
+ z-index:15;
+ border:2px solid white;
+ border-radius:30px;
+ padding:13px 18px;
+ background:#ff477e;
+ color:white;
+ font-weight:900;
+ box-shadow:0 4px 0 #c52b57;
+}
+
+/* FOOTER */
+
+footer{
+ text-align:center;
+ padding:40px 15px;
+ color:#b96c83;
+ font-size:11px;
+ font-weight:800;
+}
+
+/* FLOATING */
+
+.float{
+ position:fixed;
+ bottom:-30px;
+ pointer-events:none;
+ z-index:5;
+ animation:rise linear forwards;
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(180deg);opacity:0}
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-10px) rotate(5deg)}
+}
+
+@keyframes pop{
+ from{opacity:0;transform:scale(.8)}
+ to{opacity:1;transform:scale(1)}
+}
+
+@media(max-width:400px){
+ .lock-card{padding:30px 20px}
+ .message-card{padding:28px 18px}
+ .message{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- PIN SCREEN -->
+
+<div id="lock">
+ <div class="lock-card">
+
+  <div class="sticker">🎀💗</div>
+
+  <div style="font-size:10px;letter-spacing:3px;color:#ed7796;font-weight:900">
+   HEY YOU, CUTIE!
+  </div>
+
+  <h1>Hiii Babyyy!</h1>
+
+  <p>
+   There's a little surprise waiting for you.
+   <br>
+   Enter our secret PIN first! ♡
+  </p>
+
+  <input id="pinDisplay"
+   class="pin-display"
+   type="password"
+   readonly
+   placeholder="••••">
+
+  <div class="keypad">
+   <button class="key" onclick="addPin('1')">1</button>
+   <button class="key" onclick="addPin('2')">2</button>
+   <button class="key" onclick="addPin('3')">3</button>
+   <button class="key" onclick="addPin('4')">4</button>
+   <button class="key" onclick="addPin('5')">5</button>
+   <button class="key" onclick="addPin('6')">6</button>
+   <button class="key" onclick="addPin('7')">7</button>
+   <button class="key" onclick="addPin('8')">8</button>
+   <button class="key" onclick="addPin('9')">9</button>
+   <button class="key" onclick="clearPin()">⌫</button>
+   <button class="key" onclick="addPin('0')">0</button>
+   <button class="key" onclick="unlock()">♡</button>
+  </div>
+
+  <button class="unlock" onclick="unlock()">
+   COBA BUKA SAYANGG 💌
+  </button>
+
+  <div id="error"></div>
+
+ </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<main id="main">
+
+ <div class="topbar">
+  <div class="brand">♡ AMELL CEBOLL ♡</div>
+  <div class="top-tag">MADE FOR YOU 💗</div>
+ </div>
+
+ <section class="hero">
+
+  <div class="hero-label">IT'S YOUR SPECIAL DAY!!</div>
+
+  <div class="hero-art">🎂</div>
+
+  <h1>
+   HAPPY
+   <span>BIRTHDAY!</span>
+  </h1>
+
+  <p>
+   Today is all about you, pretty girl.
+   <br>
+   I made a little something just for you.
+  </p>
+
+  <button class="hero-button"
+   onclick="document.getElementById('ucapan').scrollIntoView({behavior:'smooth'})">
+   SCROLL DOWN SAYANGG ↓
+  </button>
+
+ </section>
+
+ <!-- MESSAGE -->
+
+ <section class="section" id="ucapan">
+
+  <div class="heading">
+   <small>✦ A LITTLE MESSAGE ✦</small>
+   <h2>For My Girl 💗</h2>
+  </div>
+
+  <div class="message-card">
+
+   <div class="tape"></div>
+
+   <div style="text-align:center;font-size:32px">
+    🧸💌
+   </div>
+
+   <h3>Dear My Love...</h3>
+
+   <div class="message">
+
+    maafff yaaaa sayaaangggg
+    jikaaaa diii hariiii spesiaalll muuu
+    akuuuu gaaaaa bisaaaa ngasihhhhh apaaaaa apaaaaa 😞
+
+    <br><br>
+
+    akuuuuuu cumaannnnn bisaaaa
+    doainnnnn kamuuuu yaangggg terbaaikkk,
+
+    <br><br>
+
+    semogaaaaaa sehaaattt selaluuuuu
+    panjanggg umurrrr,
+    bahaagiaaaa selaluuuuu
+
+    <br><br>
+
+    daannnn semogaaaa rasaaaaa sayaanggg
+    kamuuuu keee aakuuuuuu
+    gaaaa pernaahhhhh berubaahhhh
+    yaaaa sayaagggg,
+
+    <br><br>
+
+    selamaatttt bertambaahhhhh usiaaaa
+    sayaangggg kuuuu cintaaaaa kuuuuuu
+
+    <br><br>
+
+    <strong>💕💐🤍</strong>
+
+   </div>
+
+   <div class="decor">🎀 ✨ 💗</div>
+
+  </div>
+
+ </section>
+
+ <!-- SURPRISE -->
+
+ <section class="section">
+
+  <div class="secret">
+
+   <div style="font-size:43px">💌</div>
+
+   <h2>WAITTTT!!</h2>
+
+   <p>
+    There's one more thing for you.
+    <br>
+    Jangan lupa buka kejutan terakhirnya yaaa!
+   </p>
+
+   <button onclick="openLetter()">
+    CLICK ME!!! 💗
+   </button>
+
+   <div id="letter">
+
+    <div style="font-size:32px">💗</div>
+
+    <strong>MY FAVORITE PERSON!</strong>
+
+    <br><br>
+
+    Semoga semua hal baik selalu datang
+    ke kehidupan kamu. Semoga senyum kamu
+    nggak pernah kehilangan alasannya.
+
+    <br><br>
+
+    Thank you for being you.
+    <br>
+    You're special, always.
+
+    <br><br>
+
+    <strong>HAPPY BIRTHDAY SAYANGGGG !!</strong>
+
+    <br>
+    💐🤍🎀
+
+   </div>
+
+  </div>
+
+ </section>
+
+ <footer>
+  MADE WITH 100% LOVE ♡
+  <br><br>
+  YOU ARE MY FAVORITE NOTIFICATION 💗
+ </footer>
+
+</main>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn" id="musicToggle"
+ onclick="toggleMusic()" style="display:none">
+ 🎵 MUSIC ON
+</button>
+
+<script>
+
+/* PIN */
+
+let pinValue="";
+
+function addPin(number){
+ if(pinValue.length>=4)return;
+ pinValue+=number;
+ document.getElementById("pinDisplay").value=pinValue;
+ document.getElementById("error").textContent="";
+}
+
+function clearPin(){
+ pinValue=pinValue.slice(0,-1);
+ document.getElementById("pinDisplay").value=pinValue;
+}
+
+/* CLICK SOUND */
+
+let clickAudio;
+
+function playClick(){
+
+ try{
+
+  const AudioCtx=window.AudioContext || window.webkitAudioContext;
+
+  if(!clickAudio){
+   clickAudio=new AudioCtx();
+  }
+
+  if(clickAudio.state==="suspended"){
+   clickAudio.resume();
+  }
+
+  const oscillator=clickAudio.createOscillator();
+  const gain=clickAudio.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(1000,clickAudio.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(
+   500,clickAudio.currentTime+.07
+  );
+
+  gain.gain.setValueAtTime(.12,clickAudio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,clickAudio.currentTime+.08
+  );
+
+  oscillator.connect(gain);
+  gain.connect(clickAudio.destination);
+
+  oscillator.start();
+  oscillator.stop(clickAudio.currentTime+.08);
+
+ }catch(error){
+  console.log("Click sound error:",error);
+ }
+
+}
+
+/* ALL BUTTONS CLICK SOUND */
+
+document.addEventListener("click",function(event){
+ const button=event.target.closest("button");
+ if(button)playClick();
+});
+
+/* UNLOCK */
+
+function unlock(){
+
+ const error=document.getElementById("error");
+
+ if(pinValue==="2007"){
+
+  startBirthdayMusic();
+
+  document.getElementById("musicToggle").style.display="block";
+  document.getElementById("lock").classList.add("hide");
+
+  setTimeout(()=>{
+   document.getElementById("lock").style.display="none";
+   document.getElementById("main").style.display="block";
+   window.scrollTo(0,0);
+  },700);
+
+ }else{
+
+  error.textContent="WRONG PIN BABYYY 😭 TRY AGAIN!";
+  pinValue="";
+  document.getElementById("pinDisplay").value="";
+
+ }
+
+}
+
+/* SECRET LETTER */
+
+function openLetter(){
+
+ const letter=document.getElementById("letter");
+
+ letter.style.display=
+  letter.style.display==="block"?"none":"block";
+
+}
+
+/* BIRTHDAY MUSIC */
+
+let audioContext;
+let musicPlaying=false;
+let musicLoopTimer=null;
+
+const birthdayNotes=[
+ [392,.32],[392,.32],[440,.65],[392,.65],[523,.65],[494,1],
+ [392,.32],[392,.32],[440,.65],[392,.65],[587,.65],[523,1],
+ [392,.32],[392,.32],[784,.65],[659,.65],[523,.65],[494,.65],[440,1],
+ [698,.32],[698,.32],[659,.65],[523,.65],[587,.65],[523,1]
+];
+
+function playTune(){
+
+ if(!musicPlaying || !audioContext)return;
+
+ let time=audioContext.currentTime+.1;
+
+ birthdayNotes.forEach(([frequency,duration])=>{
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(.001,time);
+  gain.gain.linearRampToValueAtTime(.12,time+.04);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,time+duration*.85
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(time);
+  oscillator.stop(time+duration);
+
+  time+=duration;
+
+ });
+
+ const totalDuration=birthdayNotes.reduce(
+  (sum,note)=>sum+note[1],0
+ );
+
+ musicLoopTimer=setTimeout(playTune,totalDuration*1000);
+
+}
+
+async function startBirthdayMusic(){
+
+ try{
+
+  if(!audioContext){
+   audioContext=new(
+    window.AudioContext ||
+    window.webkitAudioContext
+   )();
+  }
+
+  await audioContext.resume();
+
+  if(musicPlaying)return;
+
+  musicPlaying=true;
+  playTune();
+
+  document.getElementById("musicToggle").textContent=
+   "🎵 MUSIC ON";
+
+ }catch(error){
+  console.log("Audio tidak dapat diputar:",error);
+ }
+
+}
+
+async function toggleMusic(){
+
+ if(musicPlaying){
+
+  musicPlaying=false;
+  clearTimeout(musicLoopTimer);
+
+  if(audioContext){
+   await audioContext.suspend();
+  }
+
+  document.getElementById("musicToggle").textContent=
+   "🔇 MUSIC OFF";
+
+ }else{
+
+  await startBirthdayMusic();
+
+ }
+
+}
+
+/* FLOATING DECORATIONS */
+
+function createFloat(){
+
+ const el=document.createElement("div");
+
+ el.className="float";
+
+ el.textContent=["💗","💕","🎀","✨","♡","🌸"][
+  Math.floor(Math.random()*6)
+ ];
+
+ el.style.left=Math.random()*100+"vw";
+ el.style.fontSize=(14+Math.random()*17)+"px";
+ el.style.animationDuration=(5+Math.random()*5)+"s";
+
+ document.body.appendChild(el);
+
+ setTimeout(()=>el.remove(),10000);
+
+}
+
+setInterval(createFloat,750);
+
+</script>
+
+</body>
+</html>
